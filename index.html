@@ -622,54 +622,6 @@
             box-shadow: 0 10px 30px rgba(255, 0, 102, 0.5);
         }
 
-        /* ===== WHATSAPP FLOATING BUTTON ===== */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--whatsapp-color);
-            color: white;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
-            transition: all 0.3s ease;
-            z-index: 999;
-            border: 2px solid white;
-            animation: pulse-wa 2s infinite;
-            cursor: pointer;
-        }
-
-        .whatsapp-float i {
-            font-size: 28px;
-            margin-bottom: 2px;
-        }
-
-        .whatsapp-float span {
-            font-size: 10px;
-            font-weight: 700;
-            text-align: center;
-            line-height: 1.2;
-            padding: 0 5px;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.7);
-            border-color: var(--accent-color);
-        }
-
-        @keyframes pulse-wa {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
         /* ===== FOOTER ===== */
         footer {
             text-align: center;
@@ -1056,7 +1008,6 @@
             .coming-soon-title { font-size: 36px; }
             .coming-soon-icon { font-size: 60px; }
             .video-info-bar { flex-direction: column; gap: 10px; }
-            .whatsapp-float { width: 60px; height: 60px; bottom: 20px; right: 20px; }
             .admin-panel { width: 280px; }
         }
         @media (max-width: 576px) {
@@ -1071,9 +1022,6 @@
             .coming-soon-title { font-size: 28px; }
             .coming-soon-icon { font-size: 50px; }
             .coming-soon-text { font-size: 16px; }
-            .whatsapp-float { width: 55px; height: 55px; bottom: 15px; right: 15px; }
-            .whatsapp-float i { font-size: 24px; }
-            .whatsapp-float span { font-size: 9px; }
             .admin-panel { width: 260px; right: 10px; top: 70px; }
         }
         @media (max-width: 400px) {
@@ -1180,12 +1128,6 @@
         </button>
     </div>
     
-    <!-- WHATSAPP FLOATING BUTTON -->
-    <a href="https://whatsapp.com/channel/..." target="_blank" class="whatsapp-float" title="Gabung di channel saluran WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-        <span>Gabung<br>Channel</span>
-    </a>
-    
     <!-- VIDEO MODAL -->
     <div class="video-modal" id="videoModal">
         <div class="close-btn" onclick="closeVideo()">&times;</div>
@@ -1200,6 +1142,9 @@
                     </button>
                     <button class="modal-btn" onclick="toggleMute()">
                         <i class="fas fa-volume-mute"></i> Mute
+                    </button>
+                    <button class="modal-btn" onclick="startAutoDownload()">
+                        <i class="fas fa-download"></i> Download
                     </button>
                     <button class="modal-btn" onclick="toggleFullscreen()">
                         <i class="fas fa-expand"></i> Full
@@ -1326,7 +1271,7 @@
         // ===== ADMIN PANEL STATE =====
         let isAdminLoggedIn = false;
         const ADMIN_USERNAME = 'admin';
-        const ADMIN_PASSWORD = 'admin// ====='; // Ganti sesuai keinginan
+        const ADMIN_PASSWORD = 'admin123'; // Ganti sesuai keinginan
 
         // ===== DAFTAR KATEGORI LENGKAP DENGAN ICON DAN NAMA =====
         const categoryList = [
