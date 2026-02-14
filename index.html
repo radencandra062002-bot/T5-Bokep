@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>T5 Bokep - Nonton Bokep Terbaru 2026</title>
     <style>
-        /* ===== CSS RESET & VARIABLES ===== */
+        /* ===== CSS SAMA SEPERTI SEBELUMNYA ===== */
         :root {
             --primary-color: #ff0066;
             --secondary-color: #9900cc;
@@ -139,15 +139,17 @@
             position: absolute;
             top: 80px;
             right: 25px;
-            width: 360px;
+            width: 380px;
             background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
             border: 2px solid var(--primary-color);
             border-radius: 15px;
-            padding: 25px;
+            padding: 20px;
             box-shadow: 0 0 30px rgba(255,0,102,0.5);
             z-index: 2000;
             display: none;
             backdrop-filter: blur(10px);
+            max-height: 80vh;
+            overflow-y: auto;
         }
         .admin-panel.show {
             display: block;
@@ -159,7 +161,7 @@
         }
         .admin-panel h3 {
             color: white;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             text-align: center;
             font-size: 20px;
             text-shadow: 0 0 10px #ff0066;
@@ -167,34 +169,32 @@
         .admin-panel input,
         .admin-panel textarea {
             width: 100%;
-            padding: 12px 15px;
-            margin-bottom: 15px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
             background: rgba(255,255,255,0.1);
             border: 1px solid #444;
-            border-radius: 10px;
+            border-radius: 8px;
             color: white;
             font-size: 14px;
-            transition: all 0.3s;
         }
         .admin-panel input:focus,
         .admin-panel textarea:focus {
             outline: none;
             border-color: var(--primary-color);
             box-shadow: 0 0 15px rgba(255,0,102,0.3);
-            background: rgba(255,255,255,0.15);
         }
         .admin-panel button {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             border: none;
             border-radius: 30px;
             color: white;
             font-weight: 700;
-            font-size: 16px;
+            font-size: 14px;
             cursor: pointer;
             transition: all 0.3s;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .admin-panel button:hover {
             transform: translateY(-2px);
@@ -203,17 +203,57 @@
         .logout-btn {
             background: transparent !important;
             border: 2px solid #ff0066 !important;
-            color: white !important;
-        }
-        .logout-btn:hover {
-            background: #ff0066 !important;
         }
         .input-hint {
             color: #aaa;
-            font-size: 12px;
-            margin-top: -10px;
-            margin-bottom: 15px;
-            text-align: left;
+            font-size: 11px;
+            margin-top: -8px;
+            margin-bottom: 12px;
+        }
+
+        /* Daftar video untuk admin */
+        .video-list {
+            margin-top: 15px;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .video-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 10px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            border-left: 3px solid var(--primary-color);
+            font-size: 13px;
+        }
+        .video-item span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 200px;
+        }
+        .delete-btn {
+            background: #ff0066;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .delete-btn:hover {
+            background: #ff3388;
+            transform: scale(1.1);
         }
 
         /* ===== SEARCH BAR ===== */
@@ -683,8 +723,8 @@
         
         .modal-video-container {
             width: 100%;
-            height: 70vh;        /* menggunakan viewport height agar lebih besar */
-            max-height: 800px;    /* batas maksimal agar tidak terlalu besar di layar lebar */
+            height: 70vh;
+            max-height: 800px;
             background: #000;
             position: relative;
         }
@@ -692,7 +732,7 @@
         .modal-video-container video {
             width: 100%;
             height: 100%;
-            object-fit: contain;  /* seluruh video terlihat, latar hitam di sisi */
+            object-fit: contain;
         }
         
         .modal-controls {
@@ -1483,7 +1523,7 @@
             setupEventListeners();
         });
 
-        // ===== ADMIN PANEL RENDER - DENGAN INPUT TAGS! =====
+        // ===== ADMIN PANEL RENDER - DENGAN INPUT TAGS & THUMBNAIL! =====
         function renderAdminPanel() {
             const panel = document.getElementById('adminPanel');
             if (isAdminLoggedIn) {
@@ -1491,9 +1531,12 @@
                     <h3>📤 Upload Video Baru</h3>
                     <input type="text" id="videoTitle" placeholder="Judul Video">
                     <input type="text" id="videoUrl" placeholder="URL Video (mp4)">
-                    <!-- INPUT TAGS DIBAWAH URL VIDEO -->
-                    <input type="text" id="videoTags" placeholder="Kategori / Tag (pisahkan dengan koma, ex: viral,indonesia,hd)">
-                    <div class="input-hint">Contoh: viral, hijab, terbaru, hd</div>
+                    <!-- INPUT THUMBNAIL URL (BARU) -->
+                    <input type="text" id="videoThumbnail" placeholder="URL Thumbnail (opsional)">
+                    <div class="input-hint">Kosongkan untuk pakai gambar random</div>
+                    <!-- INPUT TAGS -->
+                    <input type="text" id="videoTags" placeholder="Kategori / Tag (pisahkan dengan koma)">
+                    <div class="input-hint">Contoh: viral, hijab, hd</div>
                     <textarea id="videoDesc" placeholder="Deskripsi Video" rows="3"></textarea>
                     <button onclick="uploadVideo()">Tambah Video</button>
                     <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
@@ -1548,10 +1591,11 @@
             icon.style.transform = 'rotate(0deg)';
         }
 
-        // ===== UPLOAD VIDEO BARU (DENGAN TAGS) =====
+        // ===== UPLOAD VIDEO BARU (DENGAN THUMBNAIL & TAGS) =====
         function uploadVideo() {
             const title = document.getElementById('videoTitle').value.trim();
             const url = document.getElementById('videoUrl').value.trim();
+            const thumbnailInput = document.getElementById('videoThumbnail').value.trim();
             const tagsInput = document.getElementById('videoTags').value.trim();
             const desc = document.getElementById('videoDesc').value.trim();
 
@@ -1563,7 +1607,6 @@
             // Proses tags
             let categoryArray = [];
             if (tagsInput) {
-                // Pisahkan koma, trim spasi, filter yang kosong, ubah ke lowercase
                 categoryArray = tagsInput.split(',')
                     .map(tag => tag.trim().toLowerCase())
                     .filter(tag => tag.length > 0);
@@ -1577,8 +1620,8 @@
             // Buat ID baru
             const newId = videoData.length > 0 ? Math.max(...videoData.map(v => v.id)) + 1 : 1;
             
-            // Thumbnail default
-            const thumbnail = `https://picsum.photos/400/250?random=${newId}&grayscale&blur=1`;
+            // Tentukan thumbnail: jika diisi pakai itu, jika tidak pakai default Picsum
+            const thumbnail = thumbnailInput || `https://picsum.photos/400/250?random=${newId}&grayscale&blur=1`;
             
             // Durasi default
             const duration = "00:00";
@@ -1605,7 +1648,7 @@
                 thumbnail: thumbnail,
                 duration: duration,
                 views: views,
-                category: categoryArray,   // ← ARRAY TAGS HASIL INPUT
+                category: categoryArray,
                 date: dateDisplay,
                 dateISO: dateISO,
                 description: desc || "Tidak ada deskripsi."
@@ -1626,10 +1669,11 @@
             // Kosongkan form
             document.getElementById('videoTitle').value = '';
             document.getElementById('videoUrl').value = '';
+            document.getElementById('videoThumbnail').value = '';
             document.getElementById('videoTags').value = '';
             document.getElementById('videoDesc').value = '';
             
-            alert(`Video "${title}" berhasil ditambahkan dengan tag: ${categoryArray.join(', ')}`);
+            alert(`Video "${title}" berhasil ditambahkan!`);
         }
 
         // ===== GENERATE TAG HTML DARI ARRAY KATEGORI =====
